@@ -1,0 +1,500 @@
+/* ============================================================
+   Fonds WhatsApp — feuille de style locale (offline-first)
+   Charte : violet / cyan / rose / blanc brillant
+   Motifs : facettes, éclats, reflets, cristaux, transparence
+   ============================================================ */
+
+:root {
+  --c-violet: #7c3aed;
+  --c-violet-2: #5b21b6;
+  --c-cyan: #06b6d4;
+  --c-cyan-2: #0891b2;
+  --c-pink: #ec4899;
+  --c-pink-2: #db2777;
+  --c-white: #ffffff;
+  --c-bg: #0b0518;
+  --c-bg-2: #160a2e;
+  --c-fg: #f5f3ff;
+  --c-muted: #c4b5fd;
+  --c-card: rgba(255,255,255,0.06);
+  --c-card-border: rgba(255,255,255,0.18);
+  --c-shadow: 0 8px 30px rgba(124,58,237,0.35);
+
+  --font-app: "Dancing Script", "Brush Script MT", cursive;
+
+  --grad-1: linear-gradient(135deg, #7c3aed 0%, #06b6d4 50%, #ec4899 100%);
+  --grad-2: linear-gradient(120deg, #ec4899 0%, #7c3aed 50%, #06b6d4 100%);
+  --grad-3: linear-gradient(160deg, #06b6d4 0%, #ec4899 50%, #7c3aed 100%);
+  --grad-4: conic-gradient(from 0deg, #7c3aed, #06b6d4, #ec4899, #7c3aed);
+}
+
+html[data-theme="light"] {
+  --c-bg: #f5f3ff;
+  --c-bg-2: #ede9fe;
+  --c-fg: #1e1b4b;
+  --c-muted: #5b21b6;
+  --c-card: rgba(124,58,237,0.08);
+  --c-card-border: rgba(91,33,182,0.25);
+  --c-shadow: 0 8px 30px rgba(124,58,237,0.18);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--c-bg);
+  color: var(--c-fg);
+  font-family: var(--font-app);
+  min-height: 100vh;
+  scroll-behavior: smooth;
+}
+
+body {
+  background:
+    radial-gradient(1200px 800px at 10% 0%, rgba(124,58,237,0.35), transparent 60%),
+    radial-gradient(1000px 700px at 90% 10%, rgba(6,182,212,0.25), transparent 55%),
+    radial-gradient(900px 700px at 50% 100%, rgba(236,72,153,0.25), transparent 55%),
+    var(--c-bg);
+  background-attachment: fixed;
+}
+
+html[data-theme="light"] body {
+  background:
+    radial-gradient(1200px 800px at 10% 0%, rgba(124,58,237,0.18), transparent 60%),
+    radial-gradient(1000px 700px at 90% 10%, rgba(6,182,212,0.18), transparent 55%),
+    radial-gradient(900px 700px at 50% 100%, rgba(236,72,153,0.18), transparent 55%),
+    var(--c-bg);
+}
+
+/* ============================================================
+   Social menu (top)
+   ============================================================ */
+.social-menu {
+  width: 100%;
+  text-align: center;
+  padding: 8px 0 4px;
+  background: transparent;
+}
+.social-menu ul {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.social-menu li { list-style: none; float: none; }
+.social-menu a {
+  color: var(--c-white);
+  text-decoration: none;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--grad-1);
+  background-size: 200% 200%;
+  font-weight: 600;
+  font-family: system-ui, sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  box-shadow: var(--c-shadow);
+  transition: transform .25s ease, filter .25s ease;
+  animation: gradShift 8s ease infinite;
+  display: inline-block;
+}
+.social-menu a:hover { transform: translateY(-2px) scale(1.05); filter: brightness(1.15); }
+
+@keyframes gradShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ============================================================
+   Header (contient menu.js + toolbar locale)
+   Layout en colonne pour empêcher chevauchement
+   ============================================================ */
+body > header.bb-header {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  flex: 0 0 100% !important;
+  float: none !important;
+  clear: both !important;
+  gap: 14px !important;
+  padding: 8px 12px 14px !important;
+  background: transparent !important;
+}
+
+body > header.bb-header nav.menu,
+body > header.bb-header nav.menu > ul,
+body > header.bb-header .toolbar {
+  margin: 0 auto !important;
+  float: none !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  width: auto !important;
+}
+body > header.bb-header nav.menu > ul {
+  list-style: none !important;
+  padding: 6px 10px !important;
+  gap: 8px !important;
+}
+body > header.bb-header nav.menu > ul > li {
+  list-style: none !important;
+  float: none !important;
+  display: inline-block !important;
+}
+
+/* ============================================================
+   Toolbar locale (4 boutons centrés)
+   ============================================================ */
+.toolbar {
+  gap: 14px;
+  padding: 6px 10px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--c-card-border);
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+  box-shadow: var(--c-shadow);
+}
+.toolbar button {
+  cursor: pointer;
+  font-family: var(--font-app);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--c-white);
+  border: 0;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--grad-1);
+  background-size: 200% 200%;
+  animation: gradShift 6s ease infinite;
+  letter-spacing: 0.5px;
+  transition: transform .2s, filter .2s, box-shadow .2s;
+  box-shadow: 0 4px 14px rgba(124,58,237,0.35);
+}
+.toolbar button:hover { transform: translateY(-2px) scale(1.04); filter: brightness(1.15); }
+.toolbar button:active { transform: translateY(0) scale(0.98); }
+.toolbar button:focus-visible { outline: 3px solid var(--c-cyan); outline-offset: 3px; }
+
+/* ============================================================
+   Hero / titre de page
+   ============================================================ */
+.hero {
+  margin: 18px auto 24px;
+  padding: 38px 22px;
+  max-width: 1300px;
+  text-align: center;
+  border-radius: 22px;
+  background: var(--grad-2);
+  background-size: 200% 200%;
+  animation: gradShift 10s ease infinite;
+  box-shadow: var(--c-shadow);
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(closest-side, rgba(255,255,255,0.45), transparent 60%) 20% 30%/220px 220px no-repeat,
+    radial-gradient(closest-side, rgba(255,255,255,0.35), transparent 60%) 80% 70%/260px 260px no-repeat;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: clamp(28px, 5vw, 52px);
+  color: #fff;
+  text-shadow: 0 4px 18px rgba(0,0,0,0.35);
+}
+.hero p {
+  margin: 0 auto;
+  max-width: 800px;
+  font-size: clamp(15px, 1.6vw, 18px);
+  color: rgba(255,255,255,0.95);
+  font-family: system-ui, sans-serif;
+}
+
+/* Variations hero par page */
+.hero.v2 { background: var(--grad-3); }
+.hero.v3 { background: var(--grad-1); }
+.hero.v4 { background: linear-gradient(135deg, #06b6d4, #ec4899, #7c3aed); }
+.hero.v5 { background: linear-gradient(45deg,  #ec4899, #7c3aed, #06b6d4); }
+.hero.v6 { background: linear-gradient(225deg, #7c3aed, #06b6d4, #ec4899); }
+.hero.v7 { background: linear-gradient(180deg, #ec4899, #06b6d4); }
+.hero.v8 { background: linear-gradient(315deg, #06b6d4, #7c3aed); }
+.hero.v9 { background: linear-gradient(0deg,   #7c3aed, #ec4899); }
+.hero.v10 { background: var(--grad-4); animation: gradSpin 22s linear infinite; }
+@keyframes gradSpin { to { transform: rotate(360deg); } }
+.hero.v10 { transform-origin: center; }
+
+/* ============================================================
+   Conteneur générique
+   ============================================================ */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 18px 60px;
+}
+
+.intro {
+  margin: 0 auto 24px;
+  padding: 18px 22px;
+  background: var(--c-card);
+  border: 1px solid var(--c-card-border);
+  border-radius: 18px;
+  font-family: system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--c-fg);
+  backdrop-filter: blur(6px);
+}
+.intro h2 {
+  margin: 0 0 8px;
+  font-family: var(--font-app);
+  font-size: 28px;
+  color: var(--c-pink);
+}
+
+/* ============================================================
+   Grille tuiles (index racine)
+   ============================================================ */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 18px;
+}
+.tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
+  color: #fff;
+  font-weight: 700;
+  font-size: 22px;
+  min-height: 180px;
+  padding: 18px;
+  border-radius: 18px;
+  background: var(--grad-1);
+  background-size: 200% 200%;
+  animation: gradShift 9s ease infinite;
+  box-shadow: var(--c-shadow);
+  overflow: hidden;
+  transition: transform .25s, filter .25s;
+}
+.tile:hover { transform: translateY(-4px) scale(1.02); filter: brightness(1.1); }
+.tile .tile-label {
+  position: relative; z-index: 2;
+  text-shadow: 0 4px 18px rgba(0,0,0,0.45);
+  padding: 8px 12px;
+  background: rgba(0,0,0,0.25);
+  border-radius: 12px;
+}
+.tile img.tile-thumb {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0.55;
+  z-index: 1;
+}
+.tile.shape-round    { clip-path: circle(50% at 50% 50%); }
+.tile.shape-diamond  { clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); }
+.tile.shape-trapeze  { clip-path: polygon(15% 0%, 85% 0%, 100% 100%, 0% 100%); }
+.tile.shape-hex      { clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%); }
+.tile.shape-arrow    { clip-path: polygon(0% 20%, 80% 20%, 80% 0%, 100% 50%, 80% 100%, 80% 80%, 0% 80%); }
+.tile.shape-blob     { border-radius: 60% 40% 50% 50% / 50% 60% 40% 50%; }
+
+/* ============================================================
+   Bouton multicolore animé (musique)
+   ============================================================ */
+.btn-music-rect {
+  display: inline-block;
+  margin: 6px auto;
+  padding: 14px 32px;
+  font-family: var(--font-app);
+  font-size: 24px;
+  font-weight: 800;
+  color: #fff;
+  border: 0;
+  border-radius: 14px;
+  cursor: pointer;
+  background: linear-gradient(90deg, #7c3aed, #06b6d4, #ec4899, #7c3aed);
+  background-size: 300% 300%;
+  animation: gradShift 4s ease infinite;
+  box-shadow: 0 8px 24px rgba(124,58,237,0.45);
+  text-decoration: none;
+  transition: transform .2s, filter .2s;
+  letter-spacing: 1px;
+}
+.btn-music-rect:hover { transform: translateY(-2px) scale(1.04); filter: brightness(1.15); }
+
+/* ============================================================
+   Grille médias (images / audio / vidéo)
+   ============================================================ */
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+}
+.media-card {
+  background: var(--c-card);
+  border: 1px solid var(--c-card-border);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  backdrop-filter: blur(6px);
+  transition: transform .25s, box-shadow .25s;
+}
+.media-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 36px rgba(124,58,237,0.35);
+}
+.media-card img,
+.media-card video {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+  cursor: zoom-in;
+  background: #000;
+}
+.media-card audio {
+  width: 100%;
+  margin: 12px 0 0;
+}
+.media-info {
+  padding: 10px 12px 14px;
+  font-family: system-ui, sans-serif;
+  font-size: 13px;
+  color: var(--c-fg);
+}
+.media-info .name {
+  font-weight: 600;
+  color: var(--c-pink);
+  word-break: break-all;
+  display: block;
+  margin-bottom: 4px;
+}
+.media-info .meta {
+  font-size: 12px;
+  color: var(--c-muted);
+}
+
+/* ============================================================
+   Pagination
+   ============================================================ */
+.pager {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 30px auto 0;
+}
+.pager a, .pager span {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-family: system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  color: #fff;
+  background: var(--grad-1);
+  background-size: 200% 200%;
+  box-shadow: var(--c-shadow);
+  transition: transform .2s, filter .2s;
+}
+.pager a:hover { transform: translateY(-2px) scale(1.04); filter: brightness(1.15); }
+.pager .current {
+  background: var(--c-white);
+  color: var(--c-violet-2);
+}
+.pager .disabled { opacity: 0.4; pointer-events: none; }
+
+/* ============================================================
+   Lightbox
+   ============================================================ */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.92);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 30px;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 92vw;
+  max-height: 86vh;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+}
+.lightbox-caption {
+  position: absolute;
+  bottom: 18px;
+  left: 0; right: 0;
+  text-align: center;
+  color: #fff;
+  font-family: system-ui, sans-serif;
+  font-size: 14px;
+  padding: 0 20px;
+  text-shadow: 0 2px 6px #000;
+}
+.lightbox-close,
+.lightbox-prev,
+.lightbox-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255,255,255,0.15);
+  color: #fff;
+  border: 0;
+  width: 50px; height: 50px;
+  border-radius: 50%;
+  font-size: 22px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+.lightbox-close { top: 20px; right: 20px; transform: none; }
+.lightbox-prev { left: 20px; }
+.lightbox-next { right: 20px; }
+.lightbox-close:hover,
+.lightbox-prev:hover,
+.lightbox-next:hover { background: rgba(255,255,255,0.35); transform: translateY(-50%) scale(1.1); }
+.lightbox-close:hover { transform: scale(1.1); }
+
+/* ============================================================
+   Footer
+   ============================================================ */
+.footer {
+  text-align: center;
+  padding: 30px 18px 40px;
+  font-family: system-ui, sans-serif;
+  font-size: 13px;
+  color: var(--c-muted);
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 640px) {
+  .hero { padding: 28px 16px; border-radius: 16px; }
+  .toolbar button { padding: 8px 12px; font-size: 14px; }
+  .media-card img, .media-card video { height: 180px; }
+}

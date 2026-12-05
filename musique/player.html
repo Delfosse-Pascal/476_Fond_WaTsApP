@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lecteur musique</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+  <style>
+    body { padding: 16px; }
+    .player-wrap {
+      max-width: 420px; margin: 0 auto;
+      background: var(--c-card);
+      border: 1px solid var(--c-card-border);
+      border-radius: 16px;
+      padding: 16px;
+      backdrop-filter: blur(8px);
+    }
+    .player-wrap h1 {
+      margin: 0 0 12px; text-align: center;
+      font-size: 22px; color: var(--c-pink);
+    }
+    .track-list { list-style: none; padding: 0; margin: 14px 0 0; }
+    .track-list li {
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--c-card-border);
+      font-family: system-ui, sans-serif;
+      font-size: 13px;
+      cursor: pointer;
+      color: var(--c-fg);
+    }
+    .track-list li.active { color: var(--c-cyan); font-weight: 700; }
+    .track-list li:hover { color: var(--c-pink); }
+    audio { width: 100%; margin-top: 8px; }
+    .now-playing {
+      font-family: system-ui, sans-serif;
+      font-size: 13px;
+      color: var(--c-muted);
+      text-align: center;
+      margin-top: 6px;
+      word-break: break-all;
+    }
+  </style>
+
+    <link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/basedusite.css">
+    <link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/style.css">
+    <script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/script.js" defer></script>
+    <script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/menu.js" defer></script>
+</head>
+<body>
+  <div class="player-wrap">
+    <h1>Lecteur musique</h1>
+    <audio id="player" controls autoplay></audio>
+    <div class="now-playing" id="np">Sélectionnez un morceau</div>
+    <ul class="track-list" id="tracks">
+      <li data-src="Musique%20%281%29.mp3" data-name="Musique (1).mp3">Musique (1).mp3</li>
+      <li data-src="Musique%20%282%29.mp3" data-name="Musique (2).mp3">Musique (2).mp3</li>
+      <li data-src="Musique%20%283%29.mp3" data-name="Musique (3).mp3">Musique (3).mp3</li>
+      <li data-src="Musique%20%284%29.mp3" data-name="Musique (4).mp3">Musique (4).mp3</li>
+      <li data-src="Musique%20%285%29.mp3" data-name="Musique (5).mp3">Musique (5).mp3</li>
+      <li data-src="Musique%20%286%29.mp3" data-name="Musique (6).mp3">Musique (6).mp3</li>
+      <li data-src="Musique%20%287%29.mp3" data-name="Musique (7).mp3">Musique (7).mp3</li>
+    </ul>
+  </div>
+  <script>
+    (function(){
+      var audio = document.getElementById('player');
+      var np = document.getElementById('np');
+      var lis = document.querySelectorAll('#tracks li');
+      var current = -1;
+      function play(i){
+        if (i < 0 || i >= lis.length) return;
+        lis.forEach(function(li){ li.classList.remove('active'); });
+        var li = lis[i];
+        li.classList.add('active');
+        audio.src = li.getAttribute('data-src');
+        np.textContent = li.getAttribute('data-name');
+        audio.play().catch(function(){});
+        current = i;
+      }
+      lis.forEach(function(li, i){
+        li.addEventListener('click', function(){ play(i); });
+      });
+      audio.addEventListener('ended', function(){ play((current+1) % lis.length); });
+      if (lis.length) play(0);
+    })();
+  </script>
+</body>
+</html>
